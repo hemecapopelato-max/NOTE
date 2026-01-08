@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Cerca">
+                </div>
+            </div>
+            <div class="notes-list" id="notes-list">
+                <!-- Notes will be injected here via JS -->
+            </div>
+            <div class="sidebar-footer">
+                <div class="status-text"><span id="note-count">0</span> Note</div>
+                <button id="new-note-btn" aria-label="Nuova Nota">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Editor -->
+        <main class="editor" id="editor-container" style="display: none;">
+            <div class="editor-header">
+                <div class="last-edited" id="last-edited">Modificato oggi alle 10:23</div>
+                <div class="editor-actions">
+                    <button class="ai-btn" id="ai-tools-trigger">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Assistant
+                    </button>
+                    <button class="icon-btn text-danger" id="delete-note-btn">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="editor-content">
+                <input type="text" id="note-title" placeholder="Titolo" autocomplete="off">
+                <textarea id="note-body" placeholder="Scrivi qui i tuoi pensieri..."></textarea>
+            </div>
+        </main>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+            <i class="fa-regular fa-note-sticky"></i>
+            <h2>Nessuna nota selezionata</h2>
+            <p>Seleziona una nota o creane una nuova</p>
+        </div>
+
+        <!-- AI Tools Modal/Popover -->
+        <div class="ai-popover" id="ai-popover">
+            <div class="ai-popover-header">
+                <span>AI Tools</span>
+                <button id="close-ai-popover"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="ai-options">
+                <button class="ai-option" data-action="summarize">
+                    <div class="icon-box purple"><i class="fa-solid fa-list-ul"></i></div>
+                    <div class="option-text">
+                        <span class="title">Riassumi</span>
+                        <span class="desc">Crea un breve riepilogo del testo</span>
+                    </div>
+                </button>
+                <button class="ai-option" data-action="correct">
+                    <div class="icon-box green"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="option-text">
+                        <span class="title">Correggi</span>
+                        <span class="desc">Migliora grammatica e sintassi</span>
+                    </div>
+                </button>
+                <button class="ai-option" data-action="rewrite">
+                    <div class="icon-box blue"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="option-text">
+                        <span class="title">Riscrivi</span>
+                        <span class="desc">Cambia tono o stile del testo</span>
+                    </div>
+                </button>
+            </div>
+            <div class="ai-loading" id="ai-loading">
+                <div class="spinner"></div>
+                <p>Elaborazione in corso...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
